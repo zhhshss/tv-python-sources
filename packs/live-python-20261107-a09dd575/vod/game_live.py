@@ -500,8 +500,7 @@ class Spider(BaseSpider):
     def _douyu_live(self, id):
         url = self._douyu_url(id)
         format = "application/x-mpegURL" if urlsplit(url).path.endswith(".m3u8") else "video/x-flv"
-        if format == "video/x-flv":
-            url = self.proxyUrl({"live": "douyu:" + id})
+        # Let the native player stream the original FLV without per-byte Python conversion.
         return {"parse": 0, "url": url, "header": _headers("douyu"), "format": format}
 
     def _replay_info(self, id):
