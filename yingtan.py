@@ -938,6 +938,7 @@ class Spider(BaseSpider):
         except ValueError:
             workers = 8
         self._proxy = _NxDissect(workers)
+        self.preferred_line = cfg.get('prefer_line', '')
         try:
             self.yt_budget = max(3, min(30, int(cfg.get('ytbudget') or 12)))
         except ValueError:
@@ -1169,7 +1170,7 @@ class Spider(BaseSpider):
             print('[小影] CMS 线路获取失败:', e)
         if not rows:
             return {'list': []}
-        rows.sort(key=lambda x: x[0])
+        rows.sort(key=lambda row: (row[1] != self.preferred_line, row[0]))
         names = [r[1] for r in rows]
         play_from, play_url = [], []
         for _prio, name, eps, tag in rows:

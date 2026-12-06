@@ -4,8 +4,9 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from unittest.mock import patch
 
-from yingtan import _NxDissect
+from yingtan import Spider, _NxDissect
 
 
 class LoopbackProxyTest(unittest.TestCase):
@@ -115,6 +116,23 @@ class LoopbackProxyTest(unittest.TestCase):
         with self.assertRaises(http.client.IncompleteRead) as error:
             self.request(url, f"bytes=0-{self.block + 16}")
         self.assertEqual(error.exception.partial, self.payload[:self.block])
+
+
+class PreferredLineTest(unittest.TestCase):
+    def test_configured_line_moves_first_when_available(self):
+        spider = Spider()
+        self.addCleanup(spider.destroy)
+        url = "https://ym4kjx.lyyytv.cn/d/file/" + "a" * 32 + "/v.mp4"
+        lines = [("联通云", "", [("第一集", url)]), ("移动云", "", [("第一集", url)])]
+        with patch.object(spider, "_yt_cms", return_value={"data": {"vod_name": "样本"}}), \
+                patch.object(spider, "_yt_web_lines", return_value=lines), \
+                patch("yingtan._nx_resolve", return_value=""):
+            spider.init("prefer_line=%E7%A7%BB%E5%8A%A8%E4%BA%91")
+            order = spider.detailContent(["1"])["list"][0]["vod_play_from"].split("$$$")
+            self.assertEqual(order, ["移动云", "联通云"])
+            with patch.object(spider, "_yt_web_lines", return_value=lines[:1]):
+                remaining = spider.detailContent(["1"])["list"][0]["vod_play_from"]
+                self.assertEqual(remaining, "联通云")
 
 
 if __name__ == "__main__":

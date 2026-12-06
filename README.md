@@ -30,7 +30,7 @@ https://cdn.jsdmirror.com/gh/zhhshss/tv-python-sources@main/hongguo.py
 
 ## 影探
 
-影探提供点播分类、搜索、详情和播放，网盘线路经本地 HTTP 代理按顺序传输。默认使用 8 路并发，可通过站源 `ext` 的 `pump_w=8` 调整，允许 1–32 路。[yingtan.py](yingtan.py)
+影探提供点播分类、搜索、详情和播放，网盘线路经本地 HTTP 代理按顺序传输。默认使用 8 路并发，可通过站源 `ext` 的 `pump_w=8` 调整，允许 1–32 路。通过 `prefer_line=移动云` 可将该线路优先显示。[yingtan.py](yingtan.py)
 
 镜像地址使用完整提交 SHA。
 
