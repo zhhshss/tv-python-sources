@@ -27,3 +27,15 @@ https://cdn.jsdmirror.com/gh/zhhshss/tv-python-sources@main/hongguo.py
 ```
 
 源提供单页搜索建议，未提供筛选组；超长搜索词可能触发上游 HTTP 500。文件校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)。
+
+## 影探
+
+影探提供点播分类、搜索、详情和播放，网盘线路经本地 HTTP 代理按顺序传输。默认使用 8 路并发，可通过站源 `ext` 的 `pump_w=8` 调整，允许 1–32 路。[yingtan.py](yingtan.py)
+
+镜像地址使用完整提交 SHA。
+
+```text
+https://cdn.jsdmirror.com/gh/zhhshss/tv-python-sources@<完整提交SHA>/yingtan.py
+```
+
+在配置的 `sites` 中添加 `key: py_yingtan`、`name: 影探`、`type: 3`，将镜像地址填入 `api`。执行 `python3 -m unittest -v test_yingtan` 可验证本地代理。
