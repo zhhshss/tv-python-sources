@@ -25,6 +25,19 @@ import time
 import requests
 from urllib.parse import unquote, urljoin, urlsplit
 
+try:
+    from base.spider import Spider as BaseSpider
+except ImportError:
+    class BaseSpider:
+        def getDependence(self):
+            return []
+
+        def isVideoFormat(self, url):
+            return False
+
+        def manualVideoCheck(self):
+            return False
+
 __VERSION__ = "20261207.1"
 
 BASE = "https://4k01.pianku.online"
@@ -189,7 +202,7 @@ def _parse_pid(pid):
     return parts[1], parts[2], parts[3]
 
 
-class Spider(object):
+class Spider(BaseSpider):
     """片库 4K。"""
 
     def __init__(self):
@@ -408,7 +421,7 @@ class Spider(object):
         return dict(_cache_put(key, res, _CACHE_TTL["play"]))
 
     def localProxy(self, params):
-        return None
+        return [404, "text/plain", ""]
 
     def destroy(self):
         return None

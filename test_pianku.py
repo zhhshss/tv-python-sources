@@ -142,6 +142,12 @@ class PiankuTest(unittest.TestCase):
     def test_missing_poster_stays_empty(self):
         self.assertEqual(pianku._vods([{"id": 42, "name": "样本"}])[0]["vod_pic"], "")
 
+    def test_spider_exposes_sdk_loading_and_playback_hooks(self):
+        self.assertEqual(self.spider.getDependence(), [])
+        self.assertFalse(self.spider.isVideoFormat("https://media.example/video.mp4"))
+        self.assertFalse(self.spider.manualVideoCheck())
+        self.assertEqual(self.spider.localProxy({}), [404, "text/plain", ""])
+
 
 if __name__ == "__main__":
     unittest.main()
