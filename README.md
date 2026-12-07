@@ -2,6 +2,26 @@
 
 独立存放供支持 Python Spider 的 TV 客户端使用的内容源。
 
+## 片库
+
+文件：[pianku.py](pianku.py)。通过 `https://4k01.pianku.online` 提供首页、分类分页、单页搜索、详情和分集播放。备用与自营线路的媒体直链直接播放，腾讯、爱奇艺、优酷和 B 站网页地址使用客户端配置的解析。
+
+```json
+{
+  "key": "py_pianku",
+  "name": "片库",
+  "type": 3,
+  "api": "https://cdn.jsdmirror.com/gh/zhhshss/tv-python-sources@source/pianku-20261207/pianku.py",
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0
+}
+```
+
+部署时将分支引用替换为验证过的完整提交 SHA。线路名称来自站点，「自营4K60帧」不保证所有节目都为 4K。站点验证或请求失败会报告错误；已读取的首页、分类和详情可用本地缓存回退。服务器验证可使用已有的 WARP 出口，脚本不要求电视安装 WARP。
+
+回归测试：`python3 -m unittest -v test_pianku`。文件校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)。
+
 ## 红果短剧
 
 文件：[hongguo.py](hongguo.py)。提供分类、排行榜、搜索、详情和分集播放，已修复 deferred JSON、分页、私有缓存启动和 HTTP Range 处理。
